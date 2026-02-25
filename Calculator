@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swell View Payout Calculator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            max-width: 420px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f4f6f8;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .company {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 16px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #1e3a5f;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .results {
+            margin-top: 20px;
+            font-size: 15px;
+        }
+        .results p {
+            display: flex;
+            justify-content: space-between;
+        }
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Payout Calculator</h2>
+    <div class="company">Swell View Property Management LLC</div>
+
+    <label>Guest Accommodation Fare ($)</label>
+    <input type="number" id="fare" step="0.01">
+
+    <label>Cleaning Fee ($)</label>
+    <input type="number" id="cleaning" step="0.01">
+
+    <label>Guesty Shield ($)</label>
+    <input type="number" id="shield" step="0.01">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="results">
+        <p><span>Subtotal:</span> <span id="subtotal">$0.00</span></p>
+        <p><span>Tax (13.5%):</span> <span id="tax">$0.00</span></p>
+        <p class="total"><span>Total Payout:</span> <span id="total">$0.00</span></p>
+    </div>
+</div>
+
+<script>
+function formatCurrency(amount) {
+    return "$" + amount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function calculate() {
+    let fare = parseFloat(document.getElementById("fare").value) || 0;
+    let cleaning = parseFloat(document.getElementById("cleaning").value) || 0;
+    let shield = parseFloat(document.getElementById("shield").value) || 0;
+
+    let subtotal = fare + cleaning + shield;
+    let tax = subtotal * 0.135;
+    let total = subtotal + tax;
+
+    document.getElementById("subtotal").innerText = formatCurrency(subtotal);
+    document.getElementById("tax").innerText = formatCurrency(tax);
+    document.getElementById("total").innerText = formatCurrency(total);
+}
+</script>
+
+</body>
+</html>
